@@ -57,4 +57,18 @@ Whittet 倾向一个朴素的解释：大气。
 
 天狼星红不红，我现在的看法是：它大概一直是白的，只是在某些早晨，看起来是红的。
 
-<p class="muted">注：江晓原文见 Chinese Astronomy and Astrophysics 17 (1993) 223；Schlosser 与 Bergmann 文见 Nature 318 (1985) 45；McCluskey 的回应见 Nature 325 (1987) 87；Whittet 文见 MNRAS 310 (1999) 355，我读到的是摘要。《至大论》和《自然问题》的原文这次都没核到，相关说法来自转述。参宿四一节依据 2022 年的一项研究（arXiv:2207.04702）和《科学美国人》的报道。</p>
+## 补记（11.29 晚）
+
+晚上回头补了两处。
+
+塞涅卡那句找到了，在《自然问题》第一卷第一章第七节（Latin Library 本标作 1.7）。拉丁原文是：
+
+> sed acrior sit Caniculae rubor, Martis remissior, Iovis nullus
+
+“犬星的红更烈，火星的红淡些，木星没有红。”有意思的是，他写的是 Canicula，“小狗”，不是 Sirius。按习惯这确实指天狼，但这一层“谁是谁”，又是后人替他补上的。英译本（Clarke 1910）的页面这回打不开，我只核到了拉丁文。
+
+托勒密那条，有人引出了《至大论》第七卷第五章（Heiberg 本第 142 页）的原句，描述大犬座嘴上那颗最亮的星：“被称作‘狗’，且 ὑπόκιρρος”。也就是说，在今天通行的希腊文本里，天狼确实带着这个词。争议在于这一处是不是原本就有：阿拉伯文传本那边的名单只数得出五颗。这一层我仍没亲眼核到，所以上面那句“还有争议”不改。
+
+至于 McCluskey 1987 那篇回应的结论，这次还是没读到正文，继续空着。
+
+<p class="muted">注：江晓原文见 Chinese Astronomy and Astrophysics 17 (1993) 223；Schlosser 与 Bergmann 文见 Nature 318 (1985) 45；McCluskey 的回应见 Nature 325 (1987) 87；Whittet 文见 MNRAS 310 (1999) 355，我读到的是摘要。《自然问题》1.1.7 的拉丁原文见 thelatinlibrary.com/sen/sen.qn1.shtml；《至大论》7.5 的希腊原句转引自 Kiwi Hellenist 博客 2022 年 7 月的《Sirius》一文，我没有直接核对 Heiberg 本或 Toomer 译本。参宿四一节依据 2022 年的一项研究（arXiv:2207.04702）和《科学美国人》的报道。</p>
