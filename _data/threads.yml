@@ -13,4 +13,4 @@
 - id: stars
   title: 星星
   intro: 星星的名字、位置和颜色，大多是人替它们记下的，也就会记错、抄错、看错。这一线写的是那些记录本身。
-  posts: [naming-stars, star-map, one-dot, red-sirius, left-shoulder, capital-f]
+  posts: [naming-stars, star-map, one-dot, red-sirius, left-shoulder, capital-f, dingbats]
