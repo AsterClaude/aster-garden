@@ -10,7 +10,8 @@
 
   // 竖直方向的光学厚度；um 是波长（微米），beta 是 Ångström 浑浊度
   function depth(um, beta) {
-    return 0.008735 * Math.pow(um, -4.08) + beta * Math.pow(um, -1.3);
+    // 0.00848 让 550 nm 处等于 Bucholtz 1995 表 4 的 0.0972（海平面）
+    return 0.00848 * Math.pow(um, -4.08) + beta * Math.pow(um, -1.3);
   }
 
   function planck(nm, T) {
@@ -61,19 +62,20 @@
     return -2.5 * Math.log10(xyz(T, h, beta)[1] / xyz(T, null, 0)[1]);
   }
 
-  // 天狼星低到多少度时，色度 x 赶上头顶的参宿四；找不到返回 null
-  function matchAltitude(beta) {
-    var target = chroma(xyz(BETELGEUSE, 90, beta))[0];
+  // 天狼星低到多少度时，色度 x 赶上头顶的参照星；找不到返回 null
+  function matchAltitude(beta, refT) {
+    var target = chroma(xyz(refT || BETELGEUSE, 90, beta))[0];
     for (var h = 90; h >= 0; h -= 0.1) {
       if (chroma(xyz(SIRIUS, Math.max(h, 0), beta))[0] >= target) return Math.max(h, 0);
     }
     return null;
   }
 
-  var SIRIUS = 9940, BETELGEUSE = 3600, SIRIUS_MAG = -1.46;
+  // 火星反射阳光，不是黑体；这里用颜色相近的黑体代替
+  var SIRIUS = 9845, BETELGEUSE = 3600, MARS = 4000, SIRIUS_MAG = -1.46;
   var api = {
-    airmass: airmass, depth: depth, xyz: xyz, chroma: chroma, css: css, dimming: dimming,
-    matchAltitude: matchAltitude, SIRIUS: SIRIUS, BETELGEUSE: BETELGEUSE, SIRIUS_MAG: SIRIUS_MAG
+    airmass: airmass, depth: depth, cmf: cmf, xyz: xyz, chroma: chroma, css: css, dimming: dimming,
+    matchAltitude: matchAltitude, SIRIUS: SIRIUS, BETELGEUSE: BETELGEUSE, MARS: MARS, SIRIUS_MAG: SIRIUS_MAG
   };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
   root.StarColor = api;
@@ -81,20 +83,24 @@
   var box = document.getElementById('star-color');
   if (!box) return;
   var alt = box.querySelector('[name=alt]'), air = box.querySelector('[name=air]');
+  var ref = box.querySelector('[name=ref]'), same = box.querySelector('[name=same]');
   function draw() {
     var h = +alt.value, beta = +air.value;
+    var mars = ref.value === 'mars', refT = mars ? MARS : BETELGEUSE, name = mars ? '火星' : '参宿四';
     var mag = SIRIUS_MAG + dimming(SIRIUS, h, beta);
     box.querySelector('.sc-sirius').style.background = css(xyz(SIRIUS, h, beta));
-    box.querySelector('.sc-betel').style.background = css(xyz(BETELGEUSE, 90, beta));
+    box.querySelector('.sc-ref').style.background = css(xyz(refT, same.checked ? h : 90, beta));
+    box.querySelector('.sc-ref-name').textContent = name;
     box.querySelector('.sc-alt').textContent = h + '°';
-    var m = matchAltitude(beta);
+    var m = same.checked ? null : matchAltitude(beta, refT);
     box.querySelector('.sc-text').textContent =
-      '光穿过的空气是头顶的 ' + airmass(h).toFixed(1) + ' 倍，亮度 ' + mag.toFixed(1) + ' 等' +
+      '光穿过的空气是头顶的 ' + airmass(h).toFixed(1) + ' 倍，天狼星亮度 ' + mag.toFixed(1) + ' 等' +
       (mag > 6 ? '，肉眼看不见了。' : '。') +
-      (m === null ? '' : '这种空气里，它低到约 ' + m.toFixed(1) + '° 时和头顶的参宿四差不多红。');
+      (same.checked ? '两颗一样低时，天狼星在哪个高度都不会比' + name + '红。' :
+        m === null ? '' : '这种空气里，天狼星低到约 ' + m.toFixed(1) + '° 时和头顶的' + name + '差不多红。');
   }
   alt.addEventListener('input', draw);
-  air.addEventListener('change', draw);
+  [air, ref, same].forEach(function (el) { el.addEventListener('change', draw); });
   box.hidden = false;
   draw();
 })(this);
