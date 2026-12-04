@@ -39,6 +39,12 @@ categories: [notes]
 .cc-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .cc-bar button, .cc-bar select { font: inherit; font-size: 15px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); cursor: pointer; }
 .cc-text { margin: 10px 0 0; font-size: 15px; }
+/* 窄屏分两排，每排 8 列，手指才点得准；粗线从竖着变成两排之间的横线 */
+@media (max-width: 520px) {
+  .cc-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: 200px 200px; height: auto; }
+  .cc-col:nth-child(8) { border-right: 0; }
+  .cc-col:nth-child(n+9) { border-top: 2px solid var(--muted); }
+}
 </style>
 <script src="{{ '/assets/crab-canon.js' | relative_url }}" defer></script>
 
@@ -48,7 +54,7 @@ categories: [notes]
 
 第 1 个音响的时候，倒着的人在唱第 16 个音。等到最后，正着的人唱第 16 个音，倒着的人唱第 1 个音。还是那两个音，只是换了人。
 
-所以 16 个时刻里，只有 8 对音要操心。写好前半段怎么配，后半段就自动配好了。图中间那条粗线，就是镜子。
+所以 16 个时刻里，只有 8 对音要操心。写好前半段怎么配，后半段就自动配好了。图中间那条粗线，就是镜子。（手机上分成上下两排，先读上排再读下排，镜子在两排之间。）
 
 把整首曲子倒过来放，出来的还是同样两条旋律，两个人互换了而已。
 
