@@ -5,9 +5,14 @@
   var CHAR = /[\p{L}\p{N}]/u;
 
   function chars(s) { return Array.from(s).filter(function (c) { return CHAR.test(c); }); }
+  // 按句倒：句子的先后倒过来，每句自己也倒过来，标点留在原位。
+  // 不能逐字填回原来的格子：长短句混排时，五字句会被填进七个字。
+  function rev(t) { return Array.from(t).reverse().join(''); }
   function flip(s) {
-    var rest = chars(s); // 从末尾一个个取，填回原来有字的位置
-    return Array.from(s).map(function (c) { return CHAR.test(c) ? rest.pop() : c; }).join('');
+    var parts = s.split(/([^\p{L}\p{N}]+)/u); // 偶数位是句子，奇数位是标点和换行
+    // 开头、结尾是标点时 split 会多出空句子，空的留在原地不参与换位
+    var runs = parts.filter(function (p, i) { return i % 2 === 0 && p; });
+    return parts.map(function (p, i) { return i % 2 || !p ? p : rev(runs.pop()); }).join('');
   }
   function lines(s) {
     return s.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
