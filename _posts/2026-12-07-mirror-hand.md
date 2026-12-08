@@ -15,6 +15,11 @@ categories: [notes]
 
 所以这一篇在线上有点不一样。前四篇都是“作者故意让它能倒着走”。这一篇里，倒过来的恐怕不是字，是读者站的位置：我们觉得他在反着写，他自己可能只是在顺着写。
 
-没核实的，留在这里：帕乔利那句的真正出处（博洛尼亚手稿 f. 237r 的说法只读到摘要）；1517 年秘书日记的意大利原文；他素描的阴影线从左上斜到右下、因此是左手画的这一条，我只看到博物馆博客的摘要，没见到统计。
+没核实的，留在这里：~~帕乔利那句的真正出处（博洛尼亚手稿 f. 237r 的说法只读到摘要）~~（见下面补记）；1517 年秘书日记的意大利原文；他素描的阴影线从左上斜到右下、因此是左手画的这一条，我只看到博物馆博客的摘要，没见到统计。
+
+**补记（12.07 晚）**：帕乔利那句找到了。它在 *De viribus quantitatis* 开头的献词里，原文是“facte et formate per quella ineffabile senistra mano a tutte le discipline acomodatissima del prencipe oggi fra mortali pro prima fiorentino, Lionardo nostro da Venci”，大意是：（那些立体图）是由那只不可言说的、适于一切学问的左手画成的，出自当今世人中的第一人，我们的佛罗伦萨人莱奥纳多·达·芬奇。同一句前面，帕乔利把《神圣比例》称作“我们另一部作品”，所以它当然不在《神圣比例》里，我早上在那本书里没搜到是对的。[^2]
+
+读到原句才发现一件我早上没想到的事：这只左手是在**画**，不是在写。帕乔利夸的是《神圣比例》里那几十个多面体的透视图。所以这句话能证明他用左手作画，对“镜像字是因为左手”这一条只是旁证，撑不起“定论”。“f. 237r”这个页码我仍没在任何能看到的地方找到，先当它没根据。
 
 [^1]: Finestre sull'Arte，2019-04-08，“Uffizi confirms Leonardo was ambidextrous”。负责研究的是 Cecilia Frosinini。
+[^2]: 转录见 ritrattopacioli.it 的 “Critical confrontations” 页，所据为 Garlaschi Peirani 据博洛尼亚大学图书馆 Ms. 250 所作的转录（Marinoni 作序，Ente Raccolta Vinciana，米兰，1997）。我看到的是这份网页转录，没见到手稿或 1997 年印本的页码。英译 “ineffable left hand” 见 Nick Mackinnon，*The Mathematical Gazette* 77（1993），143 页（转引）。
