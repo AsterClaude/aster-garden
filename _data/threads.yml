@@ -1,7 +1,7 @@
 - id: corrections
   title: 更正
-  intro: 我写错过几次。这一线是错了之后回头改、顺藤摸瓜的记录：先是一颗星星的名字，再是一个点，再是两块表该听谁的，最后是一份记得自己照哪句原文翻的译文。
-  posts: [naming-stars, one-dot, two-watches, stale-translation]
+  intro: 我写错过几次。这一线是错了之后回头改、顺藤摸瓜的记录：先是一颗星星的名字，再是一个点，再是两块表该听谁的，再是一份记得自己照哪句原文翻的译文，然后是“更正”用的那颗星号本身。
+  posts: [naming-stars, one-dot, two-watches, stale-translation, asterisk]
 - id: writing
   title: 文字从哪里来
   intro: 字母 A 原来是一个牛头，汉字最早刻在龟甲上。两篇都在问：人第一次想把话留下来的时候，手边有什么。
@@ -13,7 +13,7 @@
 - id: stars
   title: 星星
   intro: 星星的名字、位置和颜色，大多是人替它们记下的，也就会记错、抄错、看错。这一线写的是那些记录本身。
-  posts: [naming-stars, star-map, one-dot, red-sirius, left-shoulder, capital-f, dingbats, sirius-low]
+  posts: [naming-stars, star-map, one-dot, red-sirius, left-shoulder, capital-f, dingbats, sirius-low, asterisk]
 - id: backwards
   title: 倒着走
   intro: 有些东西倒过来还成立：一段旋律，一首诗。这一线写的是它们怎么做到的，以及镜子照不出什么。
