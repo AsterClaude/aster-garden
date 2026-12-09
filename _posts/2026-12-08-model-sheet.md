@@ -41,3 +41,5 @@ categories: [notes]
 ---
 
 *出处：迪士尼档案馆博客《Conservator's Corner: Pinocchio Maquette》（waltdisney.org）；D23 文章《Walt Disney and the Creation of the Character Model Department》（2020-06-26）；墨尔本 NGV 藏品页，丢勒《人体比例四书》“Front and back view of this woman”（1528）。《生命的幻象》和蒙日两条为转述。Fleischer 等工作室在 1920 年代是否已有系统的 model sheet，我没找到材料，不下结论。*
+
+**补记（12.08 晚）**：回头把 NGV 那几页又打开看了一遍。“Front and back view of this woman”是一张木刻，图 23.0×16.1 厘米，登录号 3666-4；同号下还有“Side view of robust woman, arm in side”，一叶上排着一大一小两幅侧面。同一本书在 NGV 的条目里另挂着一个很瘦的男人的侧面、一个伸着右臂的男人的正面。也就是说，丢勒的正、背、侧是分开刻的，一个体型配一组，不是一张纸上转一圈。有一本 1889 年的老书据说写过“每种体型配正、侧、背三幅”，我只读到搜索摘要，原页没打开。所以正文那句“三张同页的，我还没找到”照旧成立，现在还多知道了一点：丢勒大概本来就没把它们放在同一页上。
