@@ -106,7 +106,7 @@
   if (!box) return;
   var form = box.querySelector('form'), words = box.querySelector('[name=words]'), apart = box.querySelector('[name=apart]');
   var canvas = box.querySelector('canvas'), strip = box.querySelector('.sn-sky');
-  var SIZE = 720, FRAMES = 240;
+  var SIZE = 720, STEPS_PER_MS = 0.4;
   var g = canvas.getContext('2d'), image, owner, timer = 0, crystal;
   canvas.width = canvas.height = SIZE;
   image = g.createImageData(SIZE, SIZE);
@@ -157,9 +157,11 @@
     crystal = new Crystal(text, apart.checked);
     if (!owner) assign(crystal);
     var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var start = performance.now();
     (function tick() {
-      // 一片大约长一千五百步
-      for (var k = 0; !crystal.done && (still || k < 1500 / FRAMES); k++) crystal.step();
+      // 一片大约一千五百步；按时间而不是按帧数推进，帧率低的机器上也是几秒长完
+      var due = still ? Infinity : 1 + (performance.now() - start) * STEPS_PER_MS;
+      while (!crystal.done && crystal.time < due) crystal.step();
       paint(crystal);
       if (!crystal.done) timer = requestAnimationFrame(tick);
     })();
