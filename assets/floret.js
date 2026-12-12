@@ -138,7 +138,10 @@
       if (shown < n) timer = requestAnimationFrame(tick);
     })();
   });
-  window.addEventListener('resize', redo);
+  // 手机收放地址栏也会触发 resize，宽度没变就不重算
+  window.addEventListener('resize', function () {
+    if (Math.round(ridge.clientWidth) !== scores.length) redo();
+  });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
   box.hidden = false;
   redo();
