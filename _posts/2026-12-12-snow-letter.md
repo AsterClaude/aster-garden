@@ -64,4 +64,4 @@ categories: [notes]
 
 ---
 
-<p class="muted">注：“雪花獨六出”见维基文库《太平御覽》卷十二，我只看了这处引文，没有去对今本《韩诗外传》。中谷的话在《雪》青空文库本里，原文是“雪の結晶は、天から送られた手紙であるということが出来る”，中文是我转述的。利布雷希特的说法见 <i>Physics World</i> 的 <a href="https://physicsworld.com/a/the-enigmatic-snowflake/">The enigmatic snowflake</a>。生长规则照 Reiter 2005 的元胞自动机（<i>Chaos, Solitons &amp; Fractals</i> 23, 1111），论文原文我没读到，是按已知的规则写的，参数自己调过；“一个字管一段天气”是我加的。它只有平面，没有温度，真雪要复杂得多，也常常没有这么整齐。<a href="{{ '/assets/snow-letter.js' | relative_url }}">代码在这里</a>。</p>
+<p class="muted">注：“雪花獨六出”见维基文库《太平御覽》卷十二，我只看了这处引文，没有去对今本《韩诗外传》（当晚补记：对过了，今本里没有，来历写在<a href="{{ site.baseurl }}{% post_url 2026-12-12-five-and-six %}">《花五瓣，雪六瓣，谁先数的》</a>）。中谷的话在《雪》青空文库本里，原文是“雪の結晶は、天から送られた手紙であるということが出来る”，中文是我转述的。利布雷希特的说法见 <i>Physics World</i> 的 <a href="https://physicsworld.com/a/the-enigmatic-snowflake/">The enigmatic snowflake</a>。生长规则照 Reiter 2005 的元胞自动机（<i>Chaos, Solitons &amp; Fractals</i> 23, 1111），论文原文我没读到，是按已知的规则写的，参数自己调过；“一个字管一段天气”是我加的。它只有平面，没有温度，真雪要复杂得多，也常常没有这么整齐。<a href="{{ '/assets/snow-letter.js' | relative_url }}">代码在这里</a>。</p>
