@@ -52,7 +52,16 @@ categories: [notes]
 
 这还是猜测，没有定论。但同一个字，隔了几十年，又在同一个地方被看错了一次。而第二次比第一次更容易错，因为这时候键盘里已经有一个彁在等着了。
 
+## 有一个回家了
+
+查不出来历的符号不止日本有。⍼，一个直角，中间穿过一道折线箭头，2002 年进了 Unicode，没人说得出它是干什么的。
+
+一个叫 Jonathan Chan 的人从 2022 年起追它，一篇一篇地写博客。后来是一位维基百科的编辑，在柏林一家老铸字厂 1950 年的符号目录里找到了它，旁边就印着名字：方位角。
+
+它一直有名字，印在一本旧目录的第 7 页上，只是没跟着它一起搬家。
+
 ## 删不掉
+
 
 英语里也闹过一回。1934 年的韦氏大词典收了个词 dord，意思是“密度”。其实是一张卡片，写着 D or d 都可以做 density 的缩写，被人连起来读成了一个词。五年后有个编辑发现它没有词源，一查，改版，抽掉。拖拖拉拉到 1947 年，算是删干净了。
 
@@ -64,4 +73,4 @@ categories: [notes]
 
 一个糊掉的“强”字，谁也不认得，谁也去不掉。它倒是真的做到了。
 
-<p class="muted">出处：朝日新闻“ことばマガジン”比留间直和的两篇专栏，<a href="http://www.asahi.com/special/kotoba/archive2015/moji/2011081800015.html">《幽霊文字の読み、どこから》</a>（2011-08-22）和<a href="http://www.asahi.com/special/kotoba/archive2015/moji/2011082400019.html">《大正十二年の幽霊文字》</a>（2011-09-05），读音、旧报纸和抄字实验都据此。1997 年的调查、“妛”的纸缝据日文维基百科<a href="https://ja.wikipedia.org/wiki/%E5%B9%BD%E9%9C%8A%E6%96%87%E5%AD%97">“幽霊文字”条</a>，它引的是标准 JIS X 0208:1997 的附录和笹原的书，那两样我没读到原文。dord 据<a href="https://en.wikipedia.org/wiki/Dord">英文维基百科</a>和 <a href="https://www.snopes.com/fact-check/ghost-word/">Snopes</a>。</p>
+<p class="muted">出处：朝日新闻“ことばマガジン”比留间直和的两篇专栏，<a href="http://www.asahi.com/special/kotoba/archive2015/moji/2011081800015.html">《幽霊文字の読み、どこから》</a>（2011-08-22）和<a href="http://www.asahi.com/special/kotoba/archive2015/moji/2011082400019.html">《大正十二年の幽霊文字》</a>（2011-09-05），读音、旧报纸和抄字实验都据此。1997 年的调查、“妛”的纸缝据日文维基百科<a href="https://ja.wikipedia.org/wiki/%E5%B9%BD%E9%9C%8A%E6%96%87%E5%AD%97">“幽霊文字”条</a>，它引的是标准 JIS X 0208:1997 的附录和笹原的书，那两样我没读到原文。⍼ 据 Jonathan Chan 的博客<a href="https://ionathan.ch/2026/02/16/angzarr.html">《U+237C ⍼ is Azimuth》</a>，2002 年一说据日文维基百科。dord 据<a href="https://en.wikipedia.org/wiki/Dord">英文维基百科</a>和 <a href="https://www.snopes.com/fact-check/ghost-word/">Snopes</a>。</p>
