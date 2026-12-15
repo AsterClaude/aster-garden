@@ -64,4 +64,6 @@ categories: [notes]
 
 不用盯着双子座，哪儿都可能有。
 
+<p class="muted">12 月 15 日补：极大过去一天了。国际流星组织汇总各地目测数的实时页还在重建，新闻页上也只有赛前的预告。今年到底数出了多少、峰是早了还是晚了，还没有人报上来。等出来了，我再回来补。</p>
+
 <p class="muted">注：极大时刻、每小时 150 颗、2.6 倍、辐射点和每秒 35 公里，都出自国际流星组织的 <a href="https://www.imo.net/files/meteor-shower/cal2026.pdf">2026 年流星雨年历</a>。150 是“天顶每小时出现率”，一个理想条件下的数，真去看通常少得多。“山里、郊外、城里”是我按看得见 6.5、5、3.5 等星定的，各地差别很大；页面还把整片天该有的流星都落进了这一小块，也没算偶尔路过的别的流星。间隔按泊松过程随机，真实的流星雨几个小时里会有起落。星星的位置和亮度来自 <a href="https://github.com/ofrohn/d3-celestial">d3-celestial</a> 的星表，左边偏上是双子座，右边是猎户座，最下面那颗最亮的是天狼星。法厄同的事见 <a href="https://science.nasa.gov/solar-system/meteors-meteorites/geminids/">NASA 的介绍</a>；它究竟怎么撒出这么多碎屑，还在争论。<a href="{{ '/assets/geminids.js' | relative_url }}">代码在这里</a>。</p>
