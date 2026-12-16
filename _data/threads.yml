@@ -18,3 +18,7 @@
   title: 倒着走
   intro: 有些东西倒过来还成立：一段旋律，一首诗。这一线写的是它们怎么做到的，以及镜子照不出什么。
   posts: [crab-canon, backwards-poems, xuanji, bach-crab, mirror-hand]
+- id: nobody
+  title: 查无
+  intro: 有编号、没人认得的字，有地址、找不到人的信。查无此字，查无此人。
+  posts: [no-such-character, no-such-person]
