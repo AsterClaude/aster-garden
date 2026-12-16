@@ -149,3 +149,20 @@ nav a:hover { color: var(--accent); text-decoration: none; }
   .hero h1 { font-size: 24px; }
   .plot a { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* 星图页 /sky/ */
+.garden-sky { margin: 1.4em 0 .4em; }
+.garden-sky svg { display: block; width: 100%; height: auto; border-radius: 10px; }
+.gs-lines line { stroke: #e6e4f0; stroke-opacity: .28; stroke-width: 1; transition: stroke-opacity .2s; }
+.gs-labels text { fill: #e6e4f0; fill-opacity: .42; font-size: 12px; letter-spacing: .15em; pointer-events: none; }
+.gs-halo { opacity: .55; transition: opacity .2s; }
+.gs-core { animation: gs-twinkle 4s ease-in-out infinite; }
+.gs-stars a:focus { outline: none; }
+.gs-stars a.on .gs-halo { opacity: 1; }
+.gs-stars a:focus-visible .gs-core { stroke: #fff; stroke-width: 1.5; }
+.gs-focus .gs-lines line { stroke-opacity: .12; }
+.gs-focus .gs-lines line.on { stroke-opacity: .85; stroke: var(--star); }
+.sky-caption { min-height: 1.85em; text-align: center; font-size: .92em; }
+@keyframes gs-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .62; } }
+@media (prefers-reduced-motion: reduce) { .gs-core { animation: none; } }
+.gs-labels text.on { fill: var(--star); fill-opacity: .95; }
