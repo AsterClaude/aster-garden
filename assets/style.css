@@ -186,3 +186,13 @@ nav a:hover { color: var(--accent); text-decoration: none; }
 .nn-bar .nn-peek { color: var(--muted); }
 .nn-note { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
 @media (prefers-reduced-motion: reduce) { .nn-petal { transition: none; } }
+/* 电报柜台（assets/telegraph.js） */
+#telegraph { margin: 20px 0; }
+#telegraph textarea { display: block; width: 100%; resize: vertical; font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; outline: none; }
+#telegraph textarea:focus { border-color: var(--accent); }
+.tg-sum { min-height: 1.85em; margin: 10px 0; font-size: 15px; }
+.tg-codes { display: flex; flex-wrap: wrap; gap: 14px 16px; }
+.tg-cell { text-align: center; line-height: 1.4; }
+.tg-cell b, .tg-cell i { display: block; font-style: normal; font-weight: 400; }
+.tg-cell b { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; color: var(--accent); }
+.tg-miss { opacity: .45; }

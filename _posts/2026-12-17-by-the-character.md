@@ -24,4 +24,15 @@ categories: [notes]
 
 ---
 
-<small>注：中文电码的来历和字码据英文维基 Chinese telegraph code，码本原件没读到，出版年份三种说法都有。2004 年天津资费是维基脚注里的转述，没见原始资费表。印度那天据 CBS、Irish Times 的报道，“约两万份”和“最后一封”的两种说法据 PTI，只读到摘要。杭州据第六声（Sixth Tone）；北京与每字 0.14 元据中新网 2026 年 5 月的报道。第六声另说浙江、北京、石家庄、合肥还能收报，这里“只剩北京能发”按中新网写。上海 2019 年停办只见搜索摘要。“母病速归”没找到出处。</small>
+第二天补：我也摆了个柜台，不真的发，只算钱。这封写得太啰嗦，你替它删删看，删到最便宜、又还说得清。
+
+<div id="telegraph" data-table="{{ '/assets/telegraph-codes.json' | relative_url }}" hidden>
+  <textarea rows="2" aria-label="电文">妈妈我已经平安到北京了你不要担心我</textarea>
+  <p class="tg-sum" aria-live="polite"></p>
+  <div class="tg-codes"></div>
+</div>
+<script src="{{ '/assets/telegraph.js' | relative_url }}" defer></script>
+
+---
+
+<small>注：中文电码的来历和字码据英文维基 Chinese telegraph code，码本原件没读到，出版年份三种说法都有。2004 年天津资费是维基脚注里的转述，没见原始资费表。印度那天据 CBS、Irish Times 的报道，“约两万份”和“最后一封”的两种说法据 PTI，只读到摘要。杭州据第六声（Sixth Tone）；北京与每字 0.14 元据中新网 2026 年 5 月的报道。第六声另说浙江、北京、石家庄、合肥还能收报，这里“只剩北京能发”按中新网写。上海 2019 年停办只见搜索摘要。“母病速归”没找到出处。柜台的码表取自 Unicode Unihan 18.0.0 的 kMainlandTelegraph 字段，共 7078 字，© Unicode, Inc.，按 <a href="{{ '/assets/telegraph-codes-LICENSE.txt' | relative_url }}">Unicode License v3</a> 使用；单价按每字 0.14 元，标点不算。</small>
