@@ -166,3 +166,23 @@ nav a:hover { color: var(--accent); text-decoration: none; }
 @keyframes gs-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .62; } }
 @media (prefers-reduced-motion: reduce) { .gs-core { animation: none; } }
 .gs-labels text.on { fill: var(--star); fill-opacity: .95; }
+/* 九九消寒图（assets/nine-nines.js） */
+#nine-nines { margin: 28px 0; }
+#nine-nines svg { display: block; width: 100%; height: auto; }
+.nn-wood { fill: var(--fg); stroke: var(--fg); stroke-width: 1.5; stroke-linejoin: round; opacity: .62; }
+.nn-petal { fill: var(--card); stroke: var(--fg); stroke-width: 1.1; vector-effect: non-scaling-stroke; transition: fill .6s; outline: none; }
+.nn-petal.is-open { cursor: pointer; }
+.nn-petal.is-today { stroke: var(--star); stroke-width: 2.6; }
+.nn-petal.is-open:hover, .nn-petal:focus-visible { stroke: var(--accent); stroke-width: 2.6; }
+.nn-heart { pointer-events: none; }
+.nn-heart line { stroke: var(--star); stroke-width: .8; }
+.nn-heart circle { fill: var(--star); }
+.nn-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.nn-brushes { display: flex; gap: 6px; }
+.nn-brushes[hidden], .nn-peek[hidden] { display: none; }
+.nn-bar button { font: inherit; font-size: 14px; color: var(--fg); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; cursor: pointer; }
+.nn-brushes button::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--c); margin-right: 6px; }
+.nn-brushes button[aria-pressed="true"] { border-color: var(--accent); }
+.nn-bar .nn-peek { color: var(--muted); }
+.nn-note { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
+@media (prefers-reduced-motion: reduce) { .nn-petal { transition: none; } }
