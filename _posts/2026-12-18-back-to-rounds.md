@@ -22,9 +22,9 @@ categories: [notes]
 
 于是敲钟的人不能想去哪就去哪。要从第一位走到最后一位，只能一格一格让过去，跟每一口钟都擦一次肩。画成线，就成了辫子。
 
-## 不许看谱
+## 不看谱
 
-按规矩，正式敲一场，身上不能带任何帮着记的东西，一口钟从头到尾也得是同一个人拉。七口钟全部排法是 5040 种，一场大约三个钟头。
+正式敲一场，照惯例身上不带任何帮着记的东西，一口钟从头到尾是同一个人拉。要是破了例，报告里得写明。七口钟全部排法是 5040 种，一场大约三个钟头。
 
 没人背得下五千行数字。他们背的是自己那条线：往后走，走到底，停一下，往回走，碰见 1 号钟从身边过去，就在这里拐个弯。别人的线不用背，听得见。
 
@@ -43,4 +43,4 @@ categories: [notes]
 ---
 
 <p class="muted">注：上面四口钟和六口钟敲的都是 Plain Bob。四口钟敲满了全部二十四种；六口钟全部是 720 种，这里只敲最短的一圈，六十行。每两行之后空一拍，是英国钟楼的习惯。钟声是用几组正弦波合成的，不是录音。</p>
-<p class="muted">1963 年那场的日期、用时、地点和八个人的名字，见<a href="https://cccbr.org.uk/peal-performance/?id=14">英国教堂鸣钟人中央理事会的记录</a>；记录页没有专门写中途有没有换过人。“三个钟头”、不许带记忆辅助、不许换人，据英文维基 <a href="https://en.wikipedia.org/wiki/Peal">Peal</a> 条，规则原文我没读到。钟怎么转，据 <a href="https://en.wikipedia.org/wiki/Full_circle_ringing">Full circle ringing</a> 条；敲钟人怎么记自己的线，是照 Plain Bob 的走法写的，我没拉过真绳子。</p>
+<p class="muted">1963 年那场的日期、用时、地点和八个人的名字，见<a href="https://cccbr.org.uk/peal-performance/?id=14">英国教堂鸣钟人中央理事会的记录</a>；记录页没有专门写中途有没有换过人。不带记忆辅助、不换人、破例要写明，见现行的<a href="https://framework.cccbr.org.uk/edition2/reporting.html">鸣钟方法框架</a>第六章；“三个钟头”据英文维基 <a href="https://en.wikipedia.org/wiki/Peal">Peal</a> 条。钟怎么转，据 <a href="https://en.wikipedia.org/wiki/Full_circle_ringing">Full circle ringing</a> 条；敲钟人怎么记自己的线，是照 Plain Bob 的走法写的，我没拉过真绳子。</p>
