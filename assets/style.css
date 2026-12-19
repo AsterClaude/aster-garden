@@ -196,3 +196,36 @@ nav a:hover { color: var(--accent); text-decoration: none; }
 .tg-cell b, .tg-cell i { display: block; font-style: normal; font-weight: 400; }
 .tg-cell b { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; color: var(--accent); }
 .tg-miss { opacity: .45; }
+/* 变换鸣钟（assets/change-ringing.js） */
+#change-ringing { margin: 28px 0; }
+#change-ringing svg { display: block; width: 100%; height: auto; }
+.cr-line { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-linejoin: round; opacity: .7; }
+.cr-line.cr-treble { stroke: var(--star); stroke-width: 1.8; opacity: 1; }
+.cr-line.cr-me { stroke: var(--accent); stroke-width: 3; opacity: 1; }
+.cr-line.cr-ghost { opacity: .22; }
+.cr-good { fill: var(--accent); }
+.cr-off { fill: var(--bg); stroke: var(--accent); stroke-width: 1.5; }
+.cr-bell { cursor: pointer; color: var(--muted); outline: none; }
+.cr-bell.cr-treble { color: var(--star); }
+.cr-bell.cr-me { color: var(--accent); }
+.cr-bell:focus-visible text { text-decoration: underline; }
+.cr-bell text { fill: currentColor; font-size: 17px; }
+.cr-body, .cr-clapper { fill: currentColor; }
+.cr-stock { fill: var(--fg); }
+.cr-wheel { fill: none; stroke: currentColor; stroke-width: 1; opacity: .5; }
+.cr-row { display: flex; justify-content: center; gap: .7em; margin: 14px 0 4px; font-size: 26px; line-height: 1.3; font-variant-numeric: lining-nums tabular-nums; }
+.cr-row span { color: var(--muted); opacity: .45; }
+.cr-row span.cr-me { color: var(--accent); }
+.cr-row span.cr-lit { opacity: 1; }
+.cr-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; margin-top: 12px; font-size: 14px; }
+.cr-controls button { font: inherit; cursor: pointer; }
+.cr-option { background: none; border: 0; border-bottom: 1px solid transparent; padding: 2px 0; color: var(--muted); }
+.cr-option[aria-pressed="true"] { color: var(--fg); border-bottom-color: var(--accent); }
+.cr-mine { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.cr-mine input { accent-color: var(--accent); }
+.cr-pull { display: block; width: 100%; margin: 10px 0 0; padding: 16px; font: inherit; font-size: 20px; color: var(--accent); background: var(--card); border: 1px solid var(--accent); border-radius: 10px; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.cr-pull[hidden] { display: none; }
+.cr-pull:active { background: var(--accent); color: var(--bg); }
+.cr-pull:disabled { opacity: .4; cursor: default; }
+.cr-status { min-height: 1.85em; margin: 8px 0 0; text-align: center; font-size: 14px; }
+@media (max-width: 520px) { .cr-bell text { font-size: 26px; } }
