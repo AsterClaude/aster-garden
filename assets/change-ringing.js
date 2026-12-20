@@ -1,4 +1,6 @@
 // 变换鸣钟：Plain Bob 的排列、合成的钟声，和一根可以自己拉的绳。
+// 页面用 #change-ringing 上的属性配置：data-bells 几口钟，data-mine 先描哪口的线，
+// data-absent 哪口没人拉（位置照留、不出声；这时钟数固定，也不能自己拉）。
 // node 里 require 只拿到排列部分（ChangeRinging.rows），页面部分需要浏览器。
 (function () {
   // place notation：x 是两两全换，数字是这一次留在原位的位置。
@@ -38,7 +40,8 @@
   var NS = 'http://www.w3.org/2000/svg';
   var W = 660, TOP = 176, GAP_Y = 30;
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var count = 4, mine = 3, pulling = false;
+  var count = +root.dataset.bells || 4, mine = +root.dataset.mine || 3, absent = +root.dataset.absent || 0;
+  var pulling = false;
   var course, strikes, rowSeconds, bells, lines, marks, play = null;
   var audio = null, buffers = {};
 
@@ -105,13 +108,14 @@
   var controls = html('div', 'cr-controls', '', root);
   var playBtn = html('button', 'gc-btn', '', controls);
   playBtn.type = 'button';
-  var countBtns = Object.keys(METHODS).map(function (n) {
+  var countBtns = (absent ? [] : Object.keys(METHODS)).map(function (n) {
     var b = html('button', 'cr-option', { 4: '四口钟', 6: '六口钟' }[n], controls);
     b.type = 'button';
     b.onclick = function () { stop(); count = +n; mine = Math.min(mine, count); build(); };
     return { n: +n, node: b };
   });
   var label = html('label', 'cr-mine', '', controls);
+  label.hidden = !!absent;
   var box = html('input', '', '', label);
   box.type = 'checkbox';
   box.onchange = function () { stop(); pulling = box.checked; refresh(); };
@@ -180,12 +184,12 @@
   // 静态状态：选了哪口、按钮文字；播放中的画面由 frame 负责
   function refresh() {
     for (var b = 1; b <= count; b++) {
-      var cls = b === mine ? ' cr-me' : b === 1 ? ' cr-treble' : '';
+      var cls = (b === mine ? ' cr-me' : b === 1 ? ' cr-treble' : '') + (b === absent ? ' cr-absent' : '');
       lines[b - 1].ghost.setAttribute('class', 'cr-line cr-ghost' + cls);
       lines[b - 1].done.setAttribute('class', 'cr-line' + cls);
       bells[b - 1].g.setAttribute('class', 'cr-bell' + cls);
       bells[b - 1].g.setAttribute('aria-pressed', b === mine);
-      bells[b - 1].g.setAttribute('aria-label', b + ' 号钟');
+      bells[b - 1].g.setAttribute('aria-label', b + ' 号钟' + (b === absent ? '，没人拉' : ''));
     }
     countBtns.forEach(function (c) { c.node.setAttribute('aria-pressed', c.n === count); });
     boxText.nodeValue = mine + ' 号钟我来拉';
@@ -219,7 +223,7 @@
       }
       line.done.style.strokeDashoffset = line.total - len;
       line.done.style.visibility = len ? 'visible' : 'hidden';
-      bells[i].turn.setAttribute('transform', 'rotate(' + (still ? 180 : angle(i + 1, t).toFixed(1)) + ')');
+      bells[i].turn.setAttribute('transform', 'rotate(' + (still || i + 1 === absent ? 180 : angle(i + 1, t).toFixed(1)) + ')');
     });
     // 当前这一行的数字，敲到谁谁亮
     var r = 0;
@@ -227,7 +231,7 @@
     if (rowText.dataset.key !== count + ':' + r) {
       rowText.dataset.key = count + ':' + r;
       rowText.textContent = '';
-      course[r].forEach(function (bell) { html('span', '', String(bell), rowText); });
+      course[r].forEach(function (bell) { html('span', '', bell === absent ? '\u00a0' : String(bell), rowText); });
     }
     course[r].forEach(function (bell, p) {
       var lit = strikes[r * count + p].time <= t;
@@ -262,7 +266,7 @@
     var horizon = now() + 1.5;
     while (play.next < strikes.length && strikes[play.next].time < horizon) {
       var s = strikes[play.next++];
-      if (!(pulling && s.bell === mine)) sound(s.bell, play.start + s.time);
+      if (s.bell !== absent && !(pulling && s.bell === mine)) sound(s.bell, play.start + s.time);
     }
   }
   function frame() {
@@ -291,6 +295,8 @@
     if (pulling) {
       var mean = hits.reduce(function (a, x) { return a + Math.abs(x); }, 0) / (hits.length || 1);
       text = hits.length ? '该你 ' + total + ' 下，拉到 ' + hits.length + ' 下，平均差 ' + mean.toFixed(2) + ' 秒。' : '该你 ' + total + ' 下，一下也没拉。';
+    } else if (absent) {
+      text = '';
     } else {
       text = count === 4 ? '二十四种，一种没漏，一种没重。' : '六十行，没有一行重样。';
     }
