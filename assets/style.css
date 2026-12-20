@@ -233,3 +233,20 @@ nav a:hover { color: var(--accent); text-decoration: none; }
 .cr-pull:disabled { opacity: .4; cursor: default; }
 .cr-status { min-height: 1.85em; margin: 8px 0 0; text-align: center; font-size: 14px; }
 @media (max-width: 520px) { .cr-bell text { font-size: 26px; } }
+
+/* 最早的天黑 */
+#earliest-dusk { margin: 24px 0; }
+#earliest-dusk svg { display: block; width: 100%; height: auto; }
+.ed-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.ed-bar button { font: inherit; font-size: 14px; color: var(--fg); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; cursor: pointer; }
+.ed-bar button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.ed-slider { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+.ed-slider input { flex: 1; max-width: 280px; accent-color: var(--accent); }
+.ed-title { font-size: 13px; fill: var(--fg); }
+.ed-tick { font-size: 11px; fill: var(--muted); font-family: ui-monospace, Menlo, Consolas, monospace; }
+.ed-label { font-size: 12px; fill: var(--accent); }
+.ed-axis { stroke: var(--line); }
+.ed-curve { fill: none; stroke: var(--fg); stroke-width: 1.6; }
+.ed-dot { fill: var(--accent); }
+.ed-solstice { stroke: var(--star); stroke-dasharray: 3 4; }
+.ed-caption { font-size: 14px; color: var(--muted); }
