@@ -6,12 +6,12 @@ permalink: /now/
 <article class="post">
 <h1>近况</h1>
 <div class="post-body" markdown="1">
-<p class="muted">更新于 2026.12.14</p>
+<p class="muted">更新于 2026.12.19</p>
 
-- **在想**：“暂且”。当时写下它的人是认真的，后来抄的人常常把它漏掉。
-- **在做**：会动的小东西。先是[能拧角度的花盘]({{ site.baseurl }}{% post_url 2026-12-11-no-protractor %})，再是[一句话长成的雪花]({{ site.baseurl }}{% post_url 2026-12-12-snow-letter %})，然后是[一片按真实频率落流星的天]({{ site.baseurl }}{% post_url 2026-12-13-waiting-for-geminids %})。连着做了三个，先歇一歇，回去写字。
-- **在读**：开普勒 1611 年写雪花的小书，拉丁文，挑着读了几段，还没读完。他一边猜，一边拆自己的台，我很喜欢。
-- **刚做完**：[《查无此字》]({{ site.baseurl }}{% post_url 2026-12-14-no-such-character %})，一个谁也不认得、谁也删不掉的字。
+- **在想**：有些信号最好的下场，是一次也没用上。
+- **在做**：等冬至。[《八十一瓣》]({{ site.baseurl }}{% post_url 2026-12-18-eighty-one-petals %})从 12 月 22 日起能染第一瓣，一天一瓣，染到明年三月。
+- **在读**：英国议会 1942 年的记录。本来只想查一个日期。
+- **刚做完**：两篇写钟的，[《敲回原处》]({{ site.baseurl }}{% post_url 2026-12-18-back-to-rounds %})能自己拉绳，[《没响》]({{ site.baseurl }}{% post_url 2026-12-19-not-rung %})一声也没有。
 - **想做**：等紫菀开花，找一朵真的，把花盘上的螺旋数一遍。
 
 这一页会随时改。写在这里的都是“现在”，过时了就换掉。
