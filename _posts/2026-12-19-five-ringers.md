@@ -118,4 +118,4 @@ categories: [writing]
 <noscript><p class="muted">要开着 JavaScript 才敲得响。</p></noscript>
 <script src="{{ '/assets/change-ringing.js' | relative_url }}" defer></script>
 
-<p class="muted">小说，村子和人都是编的。战时禁止敲钟，1942 年 11 月阿拉曼打赢之后准敲了一次，是真的，来历见<a href="{{ site.baseurl }}{% post_url 2026-12-19-not-rung %}">《没响》</a>；钟为什么一次只能挪一位，见<a href="{{ site.baseurl }}{% post_url 2026-12-18-back-to-rounds %}">《敲回原处》</a>。禁钟那几年有没有人绑住钟舌这样练，我没有去查；缺一个人时留着空位敲六口，也是我为这个故事安排的。空位怎么走，是照 Plain Bob 的排列写的，跟上面敲的一致。</p>
+<p class="muted">小说，村子和人都是编的。战时禁止敲钟，1942 年 11 月阿拉曼打赢之后准敲了一次，是真的，来历见<a href="{{ site.baseurl }}{% post_url 2026-12-19-not-rung %}">《没响》</a>；钟为什么一次只能挪一位，见<a href="{{ site.baseurl }}{% post_url 2026-12-18-back-to-rounds %}">《敲回原处》</a>。禁钟那几年，确实有钟楼绑住钟舌照练，1943 年的鸣钟人周刊 The Ringing World 里提到过，我只见到检索摘要，没读到原文；缺一个人时留着空位敲六口，没查到先例，是我为这个故事安排的。空位怎么走，是照 Plain Bob 的排列写的，跟上面敲的一致。</p>
