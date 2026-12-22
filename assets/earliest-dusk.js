@@ -93,7 +93,7 @@
     // 拖动纬度时站到东经 120° 上，东八区的钟点刚好等于地方平太阳时
     choose({ name: null, lat: +range.value, lon: 120, tz: 8 });
   });
-  var svg = el('svg', { viewBox: '0 0 640 430', role: 'img' });
+  var svg = el('svg', { role: 'img' });
   var caption = document.createElement('p');
   caption.className = 'ed-caption';
   root.appendChild(bar);
@@ -101,27 +101,39 @@
   root.appendChild(svg);
   root.appendChild(caption);
 
-  var X0 = 58, X1 = 624;
+  // 画布宽度跟着容器走，一个单位就是一个像素，窄屏上字号才不会跟着缩小
+  var X0 = 58, X1;
+  function fit() {
+    var w = Math.max(280, Math.min(640, Math.round(root.clientWidth) || 640));
+    if (X1 === w - 16) return false;
+    X1 = w - 16;
+    svg.setAttribute('viewBox', '0 0 ' + w + ' 430');
+    return true;
+  }
   function xAt(i) { return X0 + (X1 - X0) * i / (days - 1); }
 
   // 一格小图：values 是逐日数值，pick 决定标最小还是最大
   function panel(top, h, title, values, pick, fmt, tickFmt) {
     tickFmt = tickFmt || fmt;
     var g = el('g', {});
+    svg.appendChild(g);
     var lo = Infinity, hi = -Infinity, best = 0;
     values.forEach(function (v, i) {
       if (v < lo) lo = v;
       if (v > hi) hi = v;
       if (pick === 'min' ? v < values[best] : v > values[best]) best = i;
     });
-    var pad = (hi - lo) * 0.12 || 0.1;
-    lo -= pad; hi += pad;
+    // 标极值的那一侧多留一些，放得下文字
+    var span = hi - lo || 0.1;
+    var min = lo, max = hi;
+    lo -= span * (pick === 'min' ? 0.28 : 0.08);
+    hi += span * (pick === 'min' ? 0.08 : 0.28);
     function yAt(v) { return top + h - (v - lo) / (hi - lo) * h; }
 
     g.appendChild(el('text', { x: X0, y: top - 8, class: 'ed-title' }, title));
     g.appendChild(el('line', { x1: X0, x2: X1, y1: top + h, y2: top + h, class: 'ed-axis' }));
-    g.appendChild(el('text', { x: X0 - 6, y: yAt(hi - pad) + 4, class: 'ed-tick', 'text-anchor': 'end' }, tickFmt(hi - pad)));
-    g.appendChild(el('text', { x: X0 - 6, y: yAt(lo + pad) + 4, class: 'ed-tick', 'text-anchor': 'end' }, tickFmt(lo + pad)));
+    g.appendChild(el('text', { x: X0 - 6, y: yAt(max) + 4, class: 'ed-tick', 'text-anchor': 'end' }, tickFmt(max)));
+    g.appendChild(el('text', { x: X0 - 6, y: yAt(min) + 4, class: 'ed-tick', 'text-anchor': 'end' }, tickFmt(min)));
 
     var d = values.map(function (v, i) {
       return (i ? 'L' : 'M') + xAt(i).toFixed(1) + ' ' + yAt(v).toFixed(1);
@@ -130,15 +142,18 @@
 
     var bx = xAt(best), by = yAt(values[best]);
     g.appendChild(el('circle', { cx: bx, cy: by, r: 4.5, class: 'ed-dot' }));
-    var right = bx > (X0 + X1) / 2;
-    g.appendChild(el('text', {
-      x: bx + (right ? -9 : 9), y: by + (pick === 'min' ? 17 : -9),
-      class: 'ed-label', 'text-anchor': right ? 'end' : 'start'
-    }, md(start + best * DAY) + ' ' + fmt(values[best])));
-    return { g: g, best: best };
+    var label = el('text', { y: by + (pick === 'min' ? 16 : -8), class: 'ed-label' },
+      md(start + best * DAY) + ' ' + fmt(values[best]));
+    g.appendChild(label);
+    // 对着点居中，靠边时收回画布内
+    var w = label.getComputedTextLength();
+    label.setAttribute('x', Math.max(X0, Math.min(X1 - w, bx - w / 2)));
+    return best;
   }
 
+  var current;
   function choose(p) {
+    current = p;
     buttons.forEach(function (b, i) { b.setAttribute('aria-pressed', PLACES[i] === p ? 'true' : 'false'); });
     range.value = p.lat;
     latText.textContent = p.lat.toFixed(1) + '°';
@@ -153,7 +168,7 @@
     // 冬至竖线贯穿三格
     var si = Math.round((sol - start) / DAY);
     svg.appendChild(el('line', { x1: xAt(si), x2: xAt(si), y1: 20, y2: 404, class: 'ed-solstice' }));
-    svg.appendChild(el('text', { x: xAt(si), y: 420, class: 'ed-tick', 'text-anchor': 'middle' }, '冬至'));
+    svg.appendChild(el('text', { x: xAt(si), y: 14, class: 'ed-tick', 'text-anchor': 'middle' }, '冬至'));
     [[year, 10], [year, 11], [year + 1, 0], [year + 1, 1]].forEach(function (ym) {
       var i = Math.round((Date.UTC(ym[0], ym[1], 1) - start) / DAY);
       svg.appendChild(el('text', { x: xAt(i), y: 420, class: 'ed-tick' }, (ym[1] + 1) + ' 月'));
@@ -162,18 +177,19 @@
     var a = panel(28, 90, '日落', set, 'min', clock);
     var b = panel(156, 90, '日出', rise, 'max', clock);
     var c = panel(284, 90, '白天有多长', len, 'min', hm, function (h) { return clock(h).replace(':', 'h'); });
-    svg.appendChild(a.g); svg.appendChild(b.g); svg.appendChild(c.g);
 
     var where = p.name || ('北纬 ' + p.lat.toFixed(1) + '°、东经 120° 的地方');
-    var early = si - a.best, late = b.best - si;
-    var gap = Math.round((set[si] - set[a.best]) * 60);
-    caption.textContent = where + '：天黑得最早是 ' + md(start + a.best * DAY) +
+    var early = si - a, late = b - si;
+    var gap = Math.round((set[si] - set[a]) * 60);
+    caption.textContent = where + '：天黑得最早是 ' + md(start + a * DAY) +
       (early > 0 ? '，比冬至早 ' + early + ' 天' : '') +
-      '；天亮得最晚是 ' + md(start + b.best * DAY) +
+      '；天亮得最晚是 ' + md(start + b * DAY) +
       (late > 0 ? '，比冬至晚 ' + late + ' 天' : '') +
-      '。' + (Math.abs(c.best - si) <= 1 ? '冬至那天白天最短，' : '冬至那天，') +
+      '。' + (Math.abs(c - si) <= 1 ? '冬至那天白天最短，' : '冬至那天，') +
       (gap >= 1 ? '可日落已经比最早那天晚了 ' + gap + ' 分钟。' : '日落和最早那天差不到一分钟。');
   }
 
+  fit();
   choose(PLACES[1]);
+  window.addEventListener('resize', function () { if (fit()) choose(current); });
 })();
