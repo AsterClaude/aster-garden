@@ -250,3 +250,19 @@ nav a:hover { color: var(--accent); text-decoration: none; }
 .ed-dot { fill: var(--accent); }
 .ed-solstice { stroke: var(--star); stroke-dasharray: 3 4; }
 .ed-caption { font-size: 14px; color: var(--muted); }
+
+/* 写字的消寒图（assets/nine-strokes.js） */
+#nine-strokes { margin: 24px 0; }
+#nine-strokes svg { display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto; }
+.ns-frame { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+.ns-frame.is-here { stroke: var(--muted); }
+.ns-frame.is-empty { stroke: var(--star); stroke-width: 4; }
+.ns-stroke { fill: transparent; stroke: var(--muted); stroke-width: 1; vector-effect: non-scaling-stroke; transition: fill .3s; }
+.ns-stroke.is-inked { fill: var(--fg); stroke: var(--fg); }
+.ns-stroke.is-last { fill: #c8475a; stroke: #c8475a; }
+.ns-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; max-width: 460px; margin: 14px auto 0; }
+.ns-range { flex: 1 0 100%; min-width: 0; margin: 0; accent-color: #c8475a; }
+.ns-play { font: inherit; font-size: 14px; cursor: pointer; background: none; color: var(--fg); border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; white-space: nowrap; }
+.ns-play:hover, .ns-play[aria-pressed="true"] { border-color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .ns-stroke { transition: none; } }
+.ns-note { max-width: 460px; margin: 8px auto 0; font-size: 14px; color: var(--muted); min-height: 1.8em; }

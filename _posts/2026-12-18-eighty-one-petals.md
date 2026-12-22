@@ -8,6 +8,7 @@ categories: [art]
 
 <div id="nine-nines"></div>
 <noscript><p class="muted">这枝梅花要开着 JavaScript 才看得见。</p></noscript>
+<script src="{{ '/assets/nine-days.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/nine-nines.js' | relative_url }}" defer></script>
 
 今年冬至是十二月二十二日。从那天起，每天挑一种天气，染一瓣：晴天红，阴天粉，刮风是杏色，下雨是灰紫，下雪留一点淡蓝。漏了几天可以回头补，往后的染不了。颜色只存在你自己的浏览器里，我看不到，换一台设备也带不走。
