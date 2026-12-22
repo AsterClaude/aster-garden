@@ -244,7 +244,7 @@ nav a:hover { color: var(--accent); text-decoration: none; }
 .ed-slider input { flex: 1; max-width: 280px; accent-color: var(--accent); }
 .ed-title { font-size: 13px; fill: var(--fg); }
 .ed-tick { font-size: 11px; fill: var(--muted); font-family: ui-monospace, Menlo, Consolas, monospace; }
-.ed-label { font-size: 12px; fill: var(--accent); }
+.ed-label { font-size: 12px; fill: var(--accent); stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke; }
 .ed-axis { stroke: var(--line); }
 .ed-curve { fill: none; stroke: var(--fg); stroke-width: 1.6; }
 .ed-dot { fill: var(--accent); }
