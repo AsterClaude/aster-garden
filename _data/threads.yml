@@ -30,3 +30,7 @@
   title: 冬至
   intro: 一年里最短的那个白天，和它前后的几天。一枝一天染一瓣的梅花，一张画着天什么时候黑得最早的图，一本记着冬至落在谁班上的交接班簿，九个描着描着少了一笔的字。
   posts: [eighty-one-petals, earliest-dusk, your-solstice, one-stroke-short]
+- id: flowers
+  title: 花不会数数
+  intro: 花瓣五片，花心里的小花一颗颗转过同一个角度，拧向左或拧向右。花没有数过，也没有量过。这一线写的是数的人，和那些数是怎么自己长出来的。
+  posts: [five-and-six, no-protractor, left-or-right]
