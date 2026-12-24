@@ -1,5 +1,5 @@
 // 《对口型》后面的小台子：三十七张嘴跟着拍子开合，点到谁，谁才真的出声。
-// 曲子是 John P. Ordway 的 “Dreaming of Home and Mother”（1868，公有领域），嗓音是锯齿波过三个共振峰合成的。
+// 曲子是 John P. Ordway 的 “Dreaming of Home and Mother”（1860 年代，公有领域），嗓音是锯齿波过三个共振峰合成的。
 (function () {
   var root = document.getElementById('mouthing');
   if (!root) return;
