@@ -152,6 +152,7 @@ nav a:hover { color: var(--accent); text-decoration: none; }
   body { font-size: 16px; }
   .hero h1 { font-size: 24px; }
   .plot a { grid-template-columns: 1fr; gap: 2px; }
+  .plot-tag { justify-self: start; }
 }
 
 /* 星图页 /sky/ */
