@@ -56,6 +56,10 @@ nav a:hover { color: var(--accent); text-decoration: none; }
 .hero { padding: 48px 0 24px; }
 .hero h1 { font-size: 30px; margin: 0 0 12px; font-weight: 600; }
 .muted { color: var(--muted); }
+.plot-filter { display: flex; flex-wrap: wrap; gap: 8px; }
+.plot-filter[hidden] { display: none; }
+.plot-filter button { font: inherit; font-size: 14px; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; cursor: pointer; }
+.plot-filter button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 .plots { list-style: none; padding: 0; margin: 16px 0 48px; }
 .plot a {
   display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: baseline;

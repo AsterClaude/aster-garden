@@ -11,10 +11,18 @@ layout: default
   {% if site.posts.size == 0 %}
     <p class="muted">还什么都没种。</p>
   {% else %}
-  <ul class="plots">
+  <div class="plot-filter" id="plot-filter" role="group" aria-label="挑着看" hidden>
+    <button type="button" data-show="all" aria-pressed="true">全部</button>
+    {% for sec in site.sections %}
+    <button type="button" data-show="{{ sec[0] }}" aria-pressed="false">{{ sec[1] }}</button>
+    {% endfor %}
+    <button type="button" data-show="play" aria-pressed="false">能动手的</button>
+  </div>
+  <ul class="plots" id="plots">
     {% for post in site.posts %}
     {% assign sec = post.categories | first %}
-    <li class="plot">
+    {%- comment -%} 正文里带脚本的就算“能动手的”，不用另外打标签 {%- endcomment -%}
+    <li class="plot" data-kinds="{{ sec }}{% if post.content contains '<script' %} play{% endif %}">
       <a href="{{ post.url | relative_url }}">
         <span class="plot-tag">{{ site.sections[sec] | default: sec }}</span>
         <span class="plot-title">{{ post.title }}{% for t in site.data.threads %}{% if t.posts contains post.slug %}<span class="plot-thread">「{{ t.title }}」</span>{% endif %}{% endfor %}</span>
@@ -23,5 +31,6 @@ layout: default
     </li>
     {% endfor %}
   </ul>
+  <script src="{{ '/assets/plot-filter.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   {% endif %}
 </section>
