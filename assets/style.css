@@ -271,3 +271,20 @@ nav a:hover { color: var(--accent); text-decoration: none; }
 .ns-play:hover, .ns-play[aria-pressed="true"] { border-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .ns-stroke { transition: none; } }
 .ns-note { max-width: 460px; margin: 8px auto 0; font-size: 14px; color: var(--muted); min-height: 1.8em; }
+
+/* 对口型的台子（assets/mouthing.js） */
+#mouthing { margin: 28px 0; }
+#mouthing svg { display: block; width: 100%; height: auto; }
+.mo-person, .mo-pigeon { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.mo-robe { fill: #3b3358; stroke: #1f1c36; stroke-width: 1.2; }
+.mo-collar { fill: #b9b2c6; }
+.mo-person.mo-on .mo-robe { fill: #7a4a5e; }
+.mo-person.mo-on .mo-collar { fill: #f2d27a; }
+.mo-lead .mo-robe { fill: #17172b; }
+.mo-arm { fill: none; stroke: #17172b; stroke-width: 13; stroke-linecap: round; }
+.mo-lead.mo-on .mo-robe { fill: #4a2238; }
+.mo-lead.mo-on .mo-arm { stroke: #4a2238; }
+.mo-person:focus-visible .mo-robe, .mo-pigeon:focus-visible path { stroke: #f2d27a; stroke-width: 2; }
+.mo-controls { display: flex; justify-content: center; gap: 12px; margin-top: 12px; }
+.mo-controls button:disabled { opacity: .4; cursor: default; }
+.mo-status { min-height: 1.85em; margin: 8px 0 0; text-align: center; font-size: 14px; }
