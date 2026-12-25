@@ -288,3 +288,14 @@ nav a:hover { color: var(--accent); text-decoration: none; }
 .mo-controls { display: flex; justify-content: center; gap: 12px; margin-top: 12px; }
 .mo-controls button:disabled { opacity: .4; cursor: default; }
 .mo-status { min-height: 1.85em; margin: 8px 0 0; text-align: center; font-size: 14px; }
+#farewell { margin: 28px 0; }
+#farewell svg { display: block; width: 100%; height: auto; }
+.fw-tabs { display: flex; justify-content: center; gap: 12px; margin-bottom: 8px; }
+.fw-tabs button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+.fw-bar { stroke: var(--line); }
+.fw-note { fill: var(--muted); opacity: .55; }
+.fw-note.fw-end { fill: var(--star); opacity: .8; }
+.fw-note.fw-on { fill: var(--accent); opacity: 1; }
+.fw-ghost { fill: none; stroke: var(--star); stroke-dasharray: 3 3; }
+.fw-word { fill: var(--muted); font-size: 13px; }
+.fw-word.fw-end { fill: var(--star); font-weight: 600; }
