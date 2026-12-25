@@ -25,7 +25,7 @@
   RYOSHU[7] = [[0, 3]];
 
   var PLACES = [
-    { name: '波士顿', lang: 'en', bars: ORDWAY, words: ['Dreaming of home,', 'dear old home!', 'Home of my childhood and', 'Mother;', 'Oft when I wake ’tis', 'sweet to find, I’ve been', 'dreaming of home and', 'Mother.'] },
+    { name: '波士顿', lang: 'en', bars: ORDWAY, words: ['Dreaming of home,', 'dear old home!', 'Home of my childhood and', 'Mother;', "Oft when I wake 'tis", "sweet to find, I've been", 'dreaming of home and', 'Mother.'] },
     { name: '新潟', lang: 'ja', bars: RYOSHU, words: ['更けゆく', '秋の夜', '旅の空', 'の', 'わびしき', '思ひに', 'ひとりなや', 'む'] },
     { name: '长亭', lang: 'zh', bars: RYOSHU, words: ['长亭外', '古道边', '芳草碧连', '天', '晚风拂柳', '笛声残', '夕阳山外', '山'] }
   ];
