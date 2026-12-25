@@ -6,7 +6,7 @@
 
   var NS = 'http://www.w3.org/2000/svg';
   var BEAT = 0.68, TONIC = 293.66; // D4
-  var BAR = 160, ROW = 178, STEP = 7, BASE = 128; // 一小节的宽、一行的高、半音的高、主音的位置
+  var PER_ROW = 2, BAR = 180, ROW = 116, STEP = 5, BASE = 76; // 一行几小节、一小节的宽、一行的高、半音的高、主音的位置
 
   // [离主音几个半音, 几拍]，每行一个小节，空出来的拍子就是休止
   var ORDWAY = [
@@ -40,7 +40,7 @@
   var tabs = document.createElement('div');
   tabs.className = 'fw-tabs';
   root.appendChild(tabs);
-  var svg = el('svg', { viewBox: '0 0 640 ' + ROW * 2, role: 'img' }, root);
+  var svg = el('svg', { viewBox: '0 0 ' + BAR * PER_ROW + ' ' + ROW * ORDWAY.length / PER_ROW, role: 'img' }, root);
   var stage = el('g', {}, svg);
 
   var place = null, notes = [], audio = null, play = null;
@@ -48,7 +48,7 @@
   function isEnd(bar) { return bar % 4 === 3; }
   function box(bar, at, note, cls) {
     return el('rect', {
-      x: (bar % 4) * BAR + at * BAR / 4 + 2, y: Math.floor(bar / 4) * ROW + BASE - note[0] * STEP - 5,
+      x: (bar % PER_ROW) * BAR + at * BAR / 4 + 2, y: Math.floor(bar / PER_ROW) * ROW + BASE - note[0] * STEP - 5,
       width: note[1] * BAR / 4 - 4, height: 10, rx: 5, 'class': cls
     }, stage);
   }
@@ -59,15 +59,15 @@
     notes = [];
     svg.setAttribute('aria-label', next.name + '的唱法：' + next.words.join(' '));
     next.bars.forEach(function (bar, i) {
-      var x = (i % 4) * BAR, y = Math.floor(i / 4) * ROW, at = 0;
-      if (i % 4) el('path', { d: 'M' + x + ' ' + (y + 32) + 'V' + (y + 142), 'class': 'fw-bar' }, stage);
+      var x = (i % PER_ROW) * BAR, y = Math.floor(i / PER_ROW) * ROW, at = 0;
+      if (i % PER_ROW) el('path', { d: 'M' + x + ' ' + (y + 8) + 'V' + (y + 86), 'class': 'fw-bar' }, stage);
       // 被抹平的那个短音，留一个空壳
       if (bar !== ORDWAY[i] && isEnd(i)) box(i, 0, ORDWAY[i][0], 'fw-ghost');
       bar.forEach(function (n) {
         notes.push({ at: i * 4 + at, beats: n[1], semitone: n[0], node: box(i, at, n, isEnd(i) ? 'fw-note fw-end' : 'fw-note') });
         at += n[1];
       });
-      var word = el('text', { x: x + 4, y: y + 164, lang: next.lang, 'class': 'fw-word' + (isEnd(i) ? ' fw-end' : '') }, stage);
+      var word = el('text', { x: x + 4, y: y + 102, lang: next.lang, 'class': 'fw-word' + (isEnd(i) ? ' fw-end' : '') }, stage);
       word.textContent = next.words[i];
     });
     PLACES.forEach(function (p) { p.button.setAttribute('aria-pressed', p === next); });
