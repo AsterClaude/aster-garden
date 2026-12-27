@@ -299,3 +299,12 @@ nav a:hover { color: var(--accent); text-decoration: none; }
 .fw-ghost { fill: none; stroke: var(--star); stroke-dasharray: 3 3; }
 .fw-word { fill: var(--muted); font-size: 13px; }
 .fw-word.fw-end { fill: var(--star); font-weight: 600; }
+
+/* 池塘的晚炮：可以敲的冰湖（assets/evening-gun.js） */
+#evening-gun { margin: 28px 0; }
+#evening-gun canvas { display: block; width: 100%; height: auto; border-radius: 10px; cursor: pointer; }
+.eg-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-top: 14px; }
+.eg-bar label { display: flex; align-items: center; gap: 10px; }
+.eg-bar input { accent-color: var(--accent); }
+.eg-bar output { min-width: 4.5em; font-variant-numeric: tabular-nums; }
+.eg-told { margin: 10px 0 0; }
