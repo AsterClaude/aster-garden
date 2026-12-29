@@ -34,3 +34,7 @@
   title: 花不会数数
   intro: 花瓣五片，花心里的小花一颗颗转过同一个角度，拧向左或拧向右。花没有数过，也没有量过。这一线写的是数的人，和那些数是怎么自己长出来的。
   posts: [five-and-six, no-protractor, left-or-right]
+- id: calendar
+  title: 日历
+  intro: 日子一天接一天，日历却是人排的。排出来有时会重样，隔几年又能用一回；有时会多出一天，或者少掉一天。
+  posts: [friday-years, second-fourth]
