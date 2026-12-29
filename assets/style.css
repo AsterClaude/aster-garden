@@ -308,3 +308,12 @@ nav a:hover { color: var(--accent); text-decoration: none; }
 .eg-bar input { accent-color: var(--accent); }
 .eg-bar output { min-width: 4.5em; font-variant-numeric: tabular-nums; }
 .eg-told { margin: 10px 0 0; }
+
+/* 窗上的字：会起雾的窗（assets/window-breath.js） */
+#window-breath { margin: 28px 0; }
+#window-breath canvas {
+  display: block; box-sizing: border-box; width: 100%; height: auto; cursor: pointer;
+  border: 10px solid #4a3a34; border-bottom-width: 16px; border-radius: 4px;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.wb-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
