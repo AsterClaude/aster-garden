@@ -329,3 +329,10 @@ nav a:hover { color: var(--accent); text-decoration: none; }
 .ts-extra { border-color: var(--star); }
 .ts-extra b { color: var(--star); }
 .ts-clock { grid-column: span 3; font-size: 22px; padding-left: 6px; font-variant-numeric: tabular-nums; }
+
+/* 特别聪明：印花板（assets/leaf-board.js） */
+#leaf-board { margin: 28px 0; }
+#leaf-board canvas {
+  display: block; width: 100%; height: auto; cursor: crosshair; border-radius: 4px;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
