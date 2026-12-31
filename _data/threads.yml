@@ -36,5 +36,5 @@
   posts: [five-and-six, no-protractor, left-or-right]
 - id: calendar
   title: 日历
-  intro: 日子一天接一天，日历却是人排的。排出来有时会重样，隔几年又能用一回；有时会多出一天，或者少掉一天，也有时只多出一秒。
-  posts: [friday-years, second-fourth, until-further-notice]
+  intro: 日子一天接一天，日历却是人排的。排出来有时会重样，隔几年又能用一回；有时会多出一天，或者少掉一天，也有时只多出一秒。最后是一本真挂在墙上的，撕到只剩一张。
+  posts: [friday-years, second-fourth, until-further-notice, last-leaf]

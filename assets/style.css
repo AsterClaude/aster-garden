@@ -336,3 +336,22 @@ nav a:hover { color: var(--accent); text-decoration: none; }
   display: block; width: 100%; height: auto; cursor: crosshair; border-radius: 4px;
   touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
+
+/* 剩一张：能撕的日历（assets/last-leaf.js） */
+#last-leaf { margin: 36px 0; padding-bottom: 12px; overflow: hidden; }
+.ll-pad { position: relative; width: 250px; height: 350px; margin: 0 auto; color: #2f5a49; user-select: none; -webkit-user-select: none; }
+.ll-head { position: absolute; inset: 0 -5px auto; height: 26px; border-radius: 3px; background: #a5372f; box-shadow: 0 2px 3px rgba(0, 0, 0, .25); }
+.ll-head::after { content: ""; position: absolute; left: 50%; top: 8px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #3a2320; }
+.ll-board, .ll-stub, .ll-leaf { position: absolute; inset: 22px 0 0; }
+.ll-board { background: #b89f7c; border-radius: 0 0 3px 3px; display: grid; place-items: center; }
+.ll-board p { margin: 0; color: #4b4640; opacity: .82; font: 27px/1.7 KaiTi, "Kaiti SC", STKaiti, "Noto Serif SC", serif; transform: rotate(-4deg); }
+.ll-stub, .ll-leaf { background: #fbf7ea; }
+.ll-leaf { padding: 26px 20px 0; text-align: center; cursor: grab; touch-action: none; -webkit-touch-callout: none; }
+.ll-leaf:active { cursor: grabbing; }
+.ll-leaf:focus-visible { outline: 2px solid #2f5a49; outline-offset: -8px; }
+.ll-leaf.ll-falling { opacity: 0; transition: transform 1.1s cubic-bezier(.5, 0, .9, .6), opacity .35s .75s; }
+.ll-top, .ll-luck { display: flex; justify-content: space-between; font-size: 15px; }
+.ll-leaf b { display: block; font-size: 128px; line-height: 1.15; font-weight: 700; letter-spacing: -4px; font-variant-numeric: lining-nums; }
+.ll-week { font-size: 21px; line-height: 1.5; }
+.ll-lunar { font-size: 14px; }
+.ll-luck { margin-top: 12px; padding-top: 7px; border-top: 1px solid currentColor; font-size: 14px; }
