@@ -355,3 +355,15 @@ nav a:hover { color: var(--accent); text-decoration: none; }
 .ll-week { font-size: 21px; line-height: 1.5; }
 .ll-lunar { font-size: 14px; }
 .ll-luck { margin-top: 12px; padding-top: 7px; border-top: 1px solid currentColor; font-size: 14px; }
+
+/* 《一月一号生的人》的登记表 */
+#birth-form { margin: 28px 0; padding: 16px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.bf-row { display: flex; gap: 8px; margin-top: 8px; }
+.bf-row input { flex: 1; min-width: 0; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 4px 12px; outline: none; }
+.bf-row input:focus { border-color: var(--accent); }
+.bf-row input::placeholder { color: var(--muted); }
+.bf-row button { flex: none; font: inherit; font-size: 15px; color: var(--accent); background: none; border: 1px solid var(--accent); border-radius: 8px; padding: 4px 14px; cursor: pointer; }
+#birth-card { display: block; }
+.bf-line { display: flex; gap: 14px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); overflow-wrap: anywhere; }
+.bf-line > :first-child { flex: none; width: 4.5em; color: var(--muted); font-size: 15px; }
+.bf-line > :last-child { min-width: 0; }
